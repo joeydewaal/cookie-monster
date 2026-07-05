@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2](https://github.com/joeydewaal/cookie-monster/compare/v0.2.1...v0.2.2) - 2026-07-05
+
+### Other
+
+- Add __Host-/__Secure- prefix cookies ([#21](https://github.com/joeydewaal/cookie-monster/pull/21))
+- Make add_original replace cookies with a duplicate name ([#20](https://github.com/joeydewaal/cookie-monster/pull/20))
+- Fix Expires equality when multiple datetime features are enabled ([#19](https://github.com/joeydewaal/cookie-monster/pull/19))
+
 ### Added
 
 - `Cookie::host` and `Cookie::secure` constructors for building `__Host-` / `__Secure-`
