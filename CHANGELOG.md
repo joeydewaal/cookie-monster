@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0](https://github.com/joeydewaal/cookie-monster/compare/v0.2.2...v0.3.0) - 2026-12-04
+
+### Other
+
+- Update all dependencies ([#23](https://github.com/joeydewaal/cookie-monster/pull/23))
+- Add release-plz workflow ([#24](https://github.com/joeydewaal/cookie-monster/pull/24))
+
 ### Changed
 
 - **Breaking:** the `jiff` feature now uses jiff 1.x. `jiff::Zoned` was renamed to
