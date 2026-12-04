@@ -31,7 +31,7 @@ pub struct ExpVal {
     #[cfg(feature = "chrono")]
     chrono: Option<chrono::DateTime<chrono::Utc>>,
     #[cfg(feature = "jiff")]
-    jiff: Option<jiff::Zoned>,
+    jiff: Option<jiff::ZonedDateTime>,
 }
 
 impl Expires {
@@ -123,7 +123,7 @@ mod eq_tests {
         Cookie::build("foo", "bar")
             .expires(
                 datetime(year, 1, 1, 0, 0, 0, 0)
-                    .to_zoned(TimeZone::UTC)
+                    .to_zoned_datetime(TimeZone::UTC)
                     .unwrap(),
             )
             .build()

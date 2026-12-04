@@ -10,7 +10,7 @@ mod time_jiff_chrono {
     fn all() {
         // Only last one set takes effect.
         let expires = datetime(2025, 10, 10, 23, 37, 0, 0)
-            .to_zoned(TimeZone::UTC)
+            .to_zoned_datetime(TimeZone::UTC)
             .unwrap();
 
         assert_eq_ser!(
