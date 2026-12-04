@@ -103,10 +103,10 @@ impl CookieBuilder {
     /// # #[cfg(feature="jiff")]
     /// # {
     /// # use cookie_monster::Cookie;
-    /// use jiff::Zoned;
+    /// use jiff::ZonedDateTime;
     ///
     /// let cookie = Cookie::build("foo", "bar")
-    ///     .expires(Zoned::now())
+    ///     .expires(ZonedDateTime::now())
     ///     .build();
     ///
     /// # assert!(cookie.expires_is_set());

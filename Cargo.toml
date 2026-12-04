@@ -26,12 +26,12 @@ axum = ["dep:axum-core", "http"]
 
 [dependencies]
 # encoding
-percent-encoding = { version = "2.3.1", optional = true }
+percent-encoding = { version = "2.3.2", optional = true }
 
 # expires
 time = { version = "0.3",  features = ["std", "parsing", "formatting", "macros"], default-features = false, optional = true }
 chrono = { version = "0.4",  features = ["std", "now"], default-features = false, optional = true  }
-jiff = { version = "0.2", optional = true }
+jiff = { version = "1", optional = true }
 
 # axum integration
 axum-core = { version = "0.5", optional = true }
@@ -40,8 +40,8 @@ axum-core = { version = "0.5", optional = true }
 http = { version = "1", optional = true }
 
 [dev-dependencies]
-axum = "0.8.6"
-jiff = "0.2.15"
+axum = "0.8.9"
+jiff = "1.1.0"
 
 [package.metadata.docs.rs]
 features = ["percent-encode", "time", "chrono", "jiff", "http", "axum"]

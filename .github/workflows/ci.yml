@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup component add rustfmt
       - run: cargo fmt --all -- --check
 
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     name: MSRV check
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: taiki-e/install-action@cargo-hack
     - run: cargo hack check --rust-version --workspace --all-targets --ignore-private
 
@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-24.04
     name: cargo check
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: taiki-e/install-action@cargo-hack
     - run: cargo hack check --each-feature --no-dev-deps
 
@@ -32,6 +32,6 @@ jobs:
     runs-on: ubuntu-24.04
     name: cargo test
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: taiki-e/install-action@cargo-hack
     - run: cargo hack test --each-feature

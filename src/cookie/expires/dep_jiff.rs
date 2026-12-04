@@ -1,6 +1,6 @@
 use std::{fmt::Write, sync::LazyLock};
 
-use jiff::{SignedDuration, Span, Zoned, tz::TimeZone};
+use jiff::{SignedDuration, Span, ZonedDateTime, tz::TimeZone};
 
 use crate::{Cookie, Error, cookie::expires::ExpVal};
 
@@ -9,8 +9,8 @@ use super::Expires;
 // Sun, 06 Nov 1994 08:49:37 GMT (RFC)
 static FMT: &str = "%a, %d %b %Y %T %Z";
 
-impl From<Zoned> for Expires {
-    fn from(value: Zoned) -> Self {
+impl From<ZonedDateTime> for Expires {
+    fn from(value: ZonedDateTime) -> Self {
         Self::Exp(super::ExpVal {
             jiff: Some(value),
             ..Default::default()
@@ -19,8 +19,8 @@ impl From<Zoned> for Expires {
 }
 
 impl Cookie {
-    /// Returns the Expires attribute using a [`Zoned`](jiff::Zoned).
-    pub fn expires_jiff(&self) -> Option<&Zoned> {
+    /// Returns the Expires attribute using a [`ZonedDateTime`](jiff::ZonedDateTime).
+    pub fn expires_jiff(&self) -> Option<&ZonedDateTime> {
         match &self.expires {
             Expires::Exp(ExpVal { jiff, .. }) => jiff.as_ref(),
             _ => None,
@@ -35,13 +35,13 @@ impl Cookie {
 }
 
 impl Expires {
-    /// Creates an [`Expires`] with a [`Zoned`](jiff::Zoned) one year in the past.
+    /// Creates an [`Expires`] with a [`ZonedDateTime`](jiff::ZonedDateTime) one year in the past.
     pub fn remove_jiff() -> Self {
-        Self::from(&Zoned::now() - Span::new().years(1))
+        Self::from(&ZonedDateTime::now() - Span::new().years(1))
     }
 }
 
-pub(super) fn ser_expires(expires: &Zoned, buf: &mut String) -> crate::Result<()> {
+pub(super) fn ser_expires(expires: &ZonedDateTime, buf: &mut String) -> crate::Result<()> {
     static GMT: LazyLock<TimeZone> =
         LazyLock::new(|| TimeZone::get("GMT").expect("Failed to look up `GMT` timezone"));
 
@@ -52,11 +52,11 @@ pub(super) fn ser_expires(expires: &Zoned, buf: &mut String) -> crate::Result<()
 #[cfg(test)]
 mod test_jiff {
     use crate::Cookie;
-    use jiff::{Zoned, civil::datetime};
+    use jiff::{ZonedDateTime, civil::datetime};
 
     #[test]
     fn zoned() {
-        let now = Zoned::now();
+        let now = ZonedDateTime::now();
 
         let _ = Cookie::build("key", "value").expires(now);
     }
